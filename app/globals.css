@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
+@theme {
+  /* Mauri Brand Colors */
+  --color-mauri-gold: #D4A017;
+  --color-mauri-amber: #C8860A;
+  --color-mauri-brown: #8B4513;
+  --color-mauri-cream: #FDF6E3;
+  --color-mauri-white: #FFFDF7;
+  --color-mauri-espresso: #2C1A0E;
+  --color-mauri-text: #5C3D1E;
+  --color-mauri-muted: #8A6645;
+  --color-mauri-warm: #F5EDD6;
+  --color-mauri-border: #E8D5B0;
+  --color-mauri-green: #4A7C59;
+
+  /* Fonts */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-lato), system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFDF7;
+  --foreground: #2C1A0E;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
+  }
+
+  .btn-primary {
+    @apply bg-[#D4A017] text-white font-bold px-8 py-3 rounded-full
+           hover:bg-[#C8860A] transition-all duration-300
+           shadow-lg hover:shadow-xl hover:-translate-y-0.5 inline-block;
+  }
+
+  .btn-outline-white {
+    @apply border-2 border-white text-white font-bold px-8 py-3 rounded-full
+           hover:bg-white hover:text-[#2C1A0E] transition-all duration-300 inline-block;
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-[#D4A017] text-[#D4A017] font-bold px-8 py-3 rounded-full
+           hover:bg-[#D4A017] hover:text-white transition-all duration-300 inline-block;
+  }
+
+  .gold-divider {
+    @apply w-16 h-1 bg-[#D4A017] rounded-full;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+  }
+
+  .section-label {
+    @apply text-[#D4A017] uppercase tracking-[0.2em] text-sm font-bold;
+  }
 }
